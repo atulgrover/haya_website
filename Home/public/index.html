@@ -2584,7 +2584,7 @@
                     <!-- Track 1: Coworking Cafes -->
                     <a href="#coworking-cafes" class="menu-card space-menu-card" data-space-type="cafe" onclick="event.preventDefault(); switchSpacesFilter('cafe');">
                       <div class="menu-card-info">
-                        <h4>☕ coworking cafes</h4>
+                        <h4>coworking cafes</h4>
                         <p>8 high-speed work-from-cafes across Saket, BKC, Vidhana Soudha, etc. with 300+ Mbps fiber &amp; power booths.</p>
                       </div>
                     </a>
@@ -2592,16 +2592,8 @@
                     <!-- Track 2: Coworking Libraries -->
                     <a href="#coworking-libraries" class="menu-card space-menu-card" data-space-type="library" onclick="event.preventDefault(); switchSpacesFilter('library');">
                       <div class="menu-card-info">
-                        <h4>📚 coworking libraries</h4>
+                        <h4>coworking libraries</h4>
                         <p>8 silent statutory research sanctuaries with 4K workstations, AI terminals &amp; legal treatises.</p>
-                      </div>
-                    </a>
-
-                    <!-- Track 3: All Spaces -->
-                    <a href="#all-spaces" class="menu-card space-menu-card" data-space-type="ALL" onclick="event.preventDefault(); switchSpacesFilter('ALL');">
-                      <div class="menu-card-info">
-                        <h4>🗺️ all spaces radar</h4>
-                        <p>Explore all 16 partner cafes &amp; research terminals across India on the spatial map.</p>
                       </div>
                     </a>
                   </div>
@@ -2618,16 +2610,10 @@
                     </p>
                   </div>
 
-                  <button type="button" class="fast-track-submit-btn" id="reserve-desk-btn" onclick="closeAllMegamenus(); openReservationModal('Sovereign Work Desk / Space', 'SPACE');">
-                    <span id="reserve-desk-btn-text">reserve a desk &rarr;</span>
+                  <button type="button" class="fast-track-submit-btn" id="reserve-desk-btn" onclick="closeAllMegamenus(); openReservationModal('Co-working Membership', 'MEMBERSHIP');">
+                    <span id="reserve-desk-btn-text">become a co-working member &rarr;</span>
                   </button>
                 </div>
-
-                <a href="tel:+919316015274" class="calnode-emergency-contact">
-                  <span style="color:#94a3b8;">emergency contact:</span>
-                  <strong style="color:#34d399;">93160-15274</strong>
-                  <span style="color:#64748b;">(11 am &ndash; 4 pm)</span>
-                </a>
               </div>
             </div>
           </div>
@@ -5252,22 +5238,17 @@ for citation in answer.citations:
         default: {
           title: "sovereign desk network",
           desc: "Reserved quiet alcoves, dual-screen dev terminals & dedicated power stations adjacent to High Courts and NCLT benches.",
-          btnText: "reserve a desk \u2192"
+          btnText: "become a co-working member \u2192"
         },
         cafe: {
           title: "coworking cafes",
           desc: "Curated work-from-cafes with dedicated 300+ Mbps fiber lines, quiet courtyard alcoves & barista roasts near court districts.",
-          btnText: "find a work cafe \u2192"
+          btnText: "become a co-working member \u2192"
         },
         library: {
           title: "coworking libraries",
           desc: "10 high-performance workstations with 4K dual displays, dev containers & complete offline corpus of agentic AI & statutory law.",
-          btnText: "reserve a terminal \u2192"
-        },
-        ALL: {
-          title: "all sovereign spaces",
-          desc: "16 verified workspaces across Delhi NCR, Mumbai, Bengaluru, Hyderabad, Kolkata, Chandigarh, Pune, and Ahmedabad.",
-          btnText: "explore map radar \u2192"
+          btnText: "become a co-working member \u2192"
         }
       };
 

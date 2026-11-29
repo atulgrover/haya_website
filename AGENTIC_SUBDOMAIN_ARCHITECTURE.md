@@ -81,7 +81,7 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
 
 ### The 4 Pillars & Actions Tray
 1. **`[🦄] agentic professionals`:** Sovereign master brand logo (`font-family: 'Inter'`, `18px`, `font-weight: 700`, `letter-spacing: -0.4px`, `#0f172a`).
-2. **`spaces ⌄` (Megamenu):** Dual-column spatial directory housing **coworking cafes** (8 partner cafes with 300+ Mbps fiber), **coworking libraries** (8 silent AI research sanctuaries with 4K workstations), and the **desk reservation dock**.
+2. **`spaces ⌄` (Megamenu):** Dual-column spatial directory housing icon-free **coworking cafes** (8 partner work cafes with 300+ Mbps fiber) and **coworking libraries** (8 silent AI research sanctuaries with 4K workstations) alongside the membership dock featuring `become a co-working member →`.
 3. **`groups ⌄` (Megamenu):** 4-Domain clean icon-free taxonomy:
    - **`edtech`:** `employees` (NSQF Qualifications), `employers` (Industrial SOPs), `entrepreneurs` (Turnkey MSME Blueprints).
    - **`medtech`:** `coming soon`.
