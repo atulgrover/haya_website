@@ -1117,6 +1117,8 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/api/download/harness') {
     const rawIp = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket.remoteAddress || '';
     const clientIp = rawIp.split(',')[0].trim();
+    const country = (req.headers['cf-ipcountry'] || req.headers['x-vercel-ip-country'] || '').trim();
+    const city = (req.headers['cf-ipcity'] || req.headers['x-vercel-ip-city'] || '').trim();
     const workspace = (parsedUrl.searchParams.get('workspace') || 'home').trim();
     const subdomain = (parsedUrl.searchParams.get('subdomain') || '').trim();
     const platform = (parsedUrl.searchParams.get('platform') || 'mac').trim();
@@ -1124,31 +1126,49 @@ const server = http.createServer((req, res) => {
     const referrer = req.headers['referer'] || '';
     const fileName = 'Hayagriva-Setup-v2.4.dmg';
 
-    // Asynchronously record telemetry to Supabase REST API
+    // Asynchronously record telemetry to Supabase with 15-minute cooldown deduplication
     const supabaseUrl = process.env.SUPABASE_URL || 'https://rybbbqdwmjzgsdxyrjgt.supabase.co';
     const supabaseKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_a8ZEEAQmrmzq-bxOL4sKWQ_ui7Fx13A';
-    fetch(`${supabaseUrl}/rest/v1/harness_downloads`, {
-      method: 'POST',
-      headers: {
-        'apikey': supabaseKey,
-        'Authorization': `Bearer ${supabaseKey}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        ip_address: clientIp,
-        workspace: workspace,
-        subdomain: subdomain,
-        platform: platform,
-        file_name: fileName,
-        user_agent: userAgent,
-        referrer: referrer
-      })
-    }).then(r => {
-      console.log(`[TELEMETRY] Harness download logged from ${clientIp} (${workspace})`);
-    }).catch(err => {
-      console.error('[WARN] Telemetry logging failed:', err.message);
-    });
+    const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+
+    (async () => {
+      try {
+        const checkRes = await fetch(`${supabaseUrl}/rest/v1/harness_downloads?ip_address=eq.${encodeURIComponent(clientIp)}&file_name=eq.${encodeURIComponent(fileName)}&is_repeat=eq.false&downloaded_at=gte.${encodeURIComponent(fifteenMinutesAgo)}&select=id`, {
+          method: 'GET',
+          headers: {
+            'apikey': supabaseKey,
+            'Authorization': `Bearer ${supabaseKey}`
+          }
+        });
+        const recent = await checkRes.json();
+        const isRepeat = Array.isArray(recent) && recent.length > 0;
+
+        await fetch(`${supabaseUrl}/rest/v1/harness_downloads`, {
+          method: 'POST',
+          headers: {
+            'apikey': supabaseKey,
+            'Authorization': `Bearer ${supabaseKey}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            ip_address: clientIp,
+            workspace: workspace,
+            subdomain: subdomain,
+            platform: platform,
+            file_name: fileName,
+            user_agent: userAgent,
+            referrer: referrer,
+            country: country,
+            city: city,
+            is_repeat: isRepeat
+          })
+        });
+        console.log(`[TELEMETRY] Harness download logged from ${clientIp} (ws=${workspace}, repeat=${isRepeat})`);
+      } catch (err) {
+        console.error('[WARN] Telemetry logging failed:', err.message);
+      }
+    })();
 
     const fileLoc = path.join(PUBLIC_DIR, 'docs', fileName);
     fs.stat(fileLoc, (statErr, stats) => {
@@ -1173,7 +1193,7 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/api/download/stats') {
     const supabaseUrl = process.env.SUPABASE_URL || 'https://rybbbqdwmjzgsdxyrjgt.supabase.co';
     const supabaseKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_a8ZEEAQmrmzq-bxOL4sKWQ_ui7Fx13A';
-    fetch(`${supabaseUrl}/rest/v1/harness_downloads?select=workspace,ip_address,downloaded_at`, {
+    fetch(`${supabaseUrl}/rest/v1/harness_downloads?select=workspace,ip_address,country,is_repeat,downloaded_at`, {
       method: 'GET',
       headers: {
         'apikey': supabaseKey,
@@ -1187,21 +1207,39 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ success: false, error: data }));
           return;
         }
-        const total = data.length;
-        const uniqueIps = new Set(data.map(d => d.ip_address).filter(Boolean)).size;
+        const totalRaw = data.length;
+        const verified = data.filter(d => !d.is_repeat);
+        const verifiedCount = verified.length;
+        const repeatCount = data.filter(d => d.is_repeat).length;
+        const uniqueIps = new Set(verified.map(d => d.ip_address).filter(Boolean)).size;
+        
         const byWorkspace = {};
-        data.forEach(d => {
+        verified.forEach(d => {
           byWorkspace[d.workspace] = (byWorkspace[d.workspace] || 0) + 1;
         });
+
+        const byCountry = {};
+        verified.forEach(d => {
+          const c = d.country || 'Unknown';
+          byCountry[c] = (byCountry[c] || 0) + 1;
+        });
+
+        const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+        const last24h = verified.filter(d => d.downloaded_at >= oneDayAgo).length;
+
         res.writeHead(200, {
           'Content-Type': 'application/json',
           'Cache-Control': 'no-cache, no-store'
         });
         res.end(JSON.stringify({
           success: true,
-          total_downloads: total,
-          unique_ips: uniqueIps,
+          verified_downloads: verifiedCount,
+          unique_practitioners: uniqueIps,
+          raw_click_attempts: totalRaw,
+          repeat_clicks: repeatCount,
+          downloads_24h: last24h,
           by_workspace: byWorkspace,
+          by_country: byCountry,
           generated_at: new Date().toISOString()
         }));
       })

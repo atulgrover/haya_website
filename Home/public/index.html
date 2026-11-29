@@ -5391,6 +5391,28 @@ for citation in answer.citations:
         initEventSwitcher();
         initAuth();
 
+        // 5-second Debounce & Feedback on Harness Download Icon
+        const navDownloadBtn = document.getElementById('nav-download-btn');
+        if (navDownloadBtn) {
+          let isDownloading = false;
+          navDownloadBtn.addEventListener('click', function (e) {
+            if (isDownloading) {
+              e.preventDefault();
+              return;
+            }
+            isDownloading = true;
+            const origTitle = navDownloadBtn.getAttribute('title') || '';
+            navDownloadBtn.setAttribute('title', 'downloading installer...');
+            const origHtml = navDownloadBtn.innerHTML;
+            navDownloadBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+            setTimeout(function () {
+              isDownloading = false;
+              navDownloadBtn.setAttribute('title', origTitle);
+              navDownloadBtn.innerHTML = origHtml;
+            }, 5000);
+          });
+        }
+
         // Close dropdowns on outside click
         document.addEventListener('click', function (e) {
           if (!e.target.closest('#nav-item-hayagriva') && !e.target.closest('#nav-hayagriva-menu-item')) {
