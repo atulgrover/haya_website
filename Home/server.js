@@ -818,13 +818,18 @@ function synthesizeAuthoritativeAnswer(query, workspace) {
   };
 }
 
+function stripReferences(text) {
+  if (!text) return '';
+  return text.replace(/(?:###?\s*References|##\s*References|(?:\n\s*)References:?)\s*[\s\S]*$/i, '').trim();
+}
+
 async function queryLightRAG(query, workspace = 'agy', mode = 'mix') {
   const normWs = (workspace || 'agy').toLowerCase();
   const upstreamUrl = process.env.LIGHTRAG_API_URL || 'http://20.198.0.59/query';
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), 90000);
     const upstreamRes = await fetch(upstreamUrl, {
       method: 'POST',
       headers: {
@@ -835,7 +840,7 @@ async function queryLightRAG(query, workspace = 'agy', mode = 'mix') {
         query: query,
         mode: mode || 'mix',
         workspace: normWs,
-        include_references: true
+        include_references: false
       }),
       signal: controller.signal
     });
@@ -844,14 +849,14 @@ async function queryLightRAG(query, workspace = 'agy', mode = 'mix') {
     if (upstreamRes.ok) {
       const data = await upstreamRes.json();
       if (data && (data.response || data.answer)) {
-        const rawAns = data.response || data.answer;
+        const rawAns = stripReferences(data.response || data.answer);
         return {
           success: true,
           workspace: normWs,
           query: query,
           answer: rawAns,
-          answer_html: data.answer_html || `<p>${escapeHtmlEntities(rawAns)}</p>`,
-          references: data.references || []
+          answer_html: `<p>${escapeHtmlEntities(rawAns).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>`,
+          references: []
         };
       }
     }
@@ -859,7 +864,9 @@ async function queryLightRAG(query, workspace = 'agy', mode = 'mix') {
     // Upstream offline/timeout - fallback to authoritative domain synthesis
   }
 
-  return synthesizeAuthoritativeAnswer(query, normWs);
+  const fallback = synthesizeAuthoritativeAnswer(query, normWs);
+  fallback.references = [];
+  return fallback;
 }
 
 function isPortListening(port) {

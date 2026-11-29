@@ -4834,18 +4834,6 @@ for citation in answer.citations:
                     <div class="forum-bot-body">
                       ${botAns.answer_html || `<p>${escapeHTML(botAns.answer)}</p>`}
                     </div>
-
-                    ${(botAns.citations && botAns.citations.length > 0) ? `
-                      <div class="forum-bot-citations">
-                        <span style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-right:4px;">Citations:</span>
-                        ${botAns.citations.map(c => `
-                          <span class="forum-citation-pill" title="${escapeHTML(c.desc || '')}">
-                            <svg style="width:11px;height:11px;color:#059669;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                            <span>${escapeHTML(c.label)}</span>
-                          </span>
-                        `).join('')}
-                      </div>
-                    ` : ''}
                   </div>
                 ` : ''}
 
@@ -5061,66 +5049,62 @@ for citation in answer.citations:
           return;
         }
 
+        // Authentication check: User must be signed in to submit questions
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthModal("Authentication required: Please sign in or register to submit a statutory question for sovereign LightRAG synthesis.");
+          return;
+        }
+
         const wsSelect = document.getElementById('answers-query-ws');
         const workspace = wsSelect?.value || 'all';
         const submitBtn = document.getElementById('answers-query-submit-btn');
         const resultEl = document.getElementById('answers-live-result');
 
-        if (!resultEl) return;
-        resultEl.style.display = 'block';
-        resultEl.innerHTML = `
-          <div style="padding:16px;text-align:center;color:#64748b;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;">
-            <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            <span>Querying sovereign LightRAG knowledge graph across ${workspace.toUpperCase()} workspace...</span>
-          </div>
-        `;
-
         if (submitBtn) submitBtn.disabled = true;
+        if (resultEl) {
+          resultEl.style.display = 'block';
+          resultEl.innerHTML = `
+            <div style="padding:16px;text-align:center;color:#64748b;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <svg style="width:16px;height:16px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+              <span>Publishing question &amp; synthesizing sovereign LightRAG graph response across ${workspace.toUpperCase()} workspace...</span>
+            </div>
+          `;
+        }
 
         try {
-          const res = await fetch('/api/answers/query', {
+          const res = await fetch('/api/answers/questions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query, workspace, mode: 'mix' })
+            body: JSON.stringify({
+              title: query,
+              content: `Statutory question submitted via LightRAG: "${query}".`,
+              workspace: workspace === 'all' ? 'agy' : workspace,
+              tags: [workspace ? workspace.toUpperCase() : 'AGY', 'LightRAG'],
+              is_statutory_precedent: true,
+              author_name: user.name || 'Practitioner',
+              author_role: user.role || 'Member'
+            })
           });
 
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          if (!data.success) throw new Error(data.error || 'Failed to publish');
 
-          resultEl.innerHTML = `
-            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #059669;border-radius:8px;padding:16px;position:relative;">
-              <button type="button" onclick="document.getElementById('answers-live-result').style.display='none'" style="position:absolute;top:10px;right:10px;background:none;border:none;font-size:16px;color:#94a3b8;cursor:pointer;">&times;</button>
-              
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-                <span class="forum-ws-tag forum-ws-${(data.workspace || 'agy').toLowerCase()}">[${(data.workspace || 'AGY').toUpperCase()}]</span>
-                <strong style="color:#059669;font-size:12.5px;text-transform:uppercase;">🤖 LightRAG Live Synthesis</strong>
-              </div>
+          input.value = '';
+          if (resultEl) resultEl.style.display = 'none';
 
-              <div class="forum-bot-body">
-                ${data.answer_html || `<p>${escapeHTML(data.answer)}</p>`}
-              </div>
+          // Refresh questions list so the question is listed permanently
+          await loadAnswersQuestions();
 
-              ${(data.references && data.references.length > 0) ? `
-                <div class="forum-bot-citations">
-                  <span style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-right:4px;">Citations:</span>
-                  ${data.references.map(r => `
-                    <span class="forum-citation-pill" title="${escapeHTML((r.content && r.content[0]) || '')}">
-                      <svg style="width:11px;height:11px;color:#059669;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                      <span>${escapeHTML(r.file_path || r.reference_id)}</span>
-                    </span>
-                  `).join('')}
-                </div>
-              ` : ''}
-
-              <div style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;">
-                <button type="button" onclick="saveLiveResultAsQuestion('${escapeHTML(query)}', '${escapeHTML(data.workspace)}', '${escapeHTML(data.answer)}')" style="background:#0f172a;color:#ffffff;border:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">
-                  Post as Public Forum Thread &rarr;
-                </button>
-              </div>
-            </div>
-          `;
+          // Open the new thread immediately
+          if (data.question && data.question.id) {
+            showQuestionDetail(data.question.id);
+          }
         } catch (err) {
-          resultEl.innerHTML = `<div style="padding:14px;color:#ef4444;font-size:12.5px;">Query failed: ${escapeHTML(err.message)}</div>`;
+          if (resultEl) {
+            resultEl.innerHTML = `<div style="padding:14px;color:#ef4444;font-size:12.5px;">Query failed: ${escapeHTML(err.message)}</div>`;
+          }
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
