@@ -572,6 +572,129 @@
       opacity: 0.9;
     }
 
+    
+    /* ─── Groups 4-Column Megamenu (Icon-Free) ─── */
+    .groups-megamenu-panel {
+      box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      box-sizing: border-box;
+    }
+
+    .groups-megamenu-header {
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .groups-megamenu-title {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 0;
+    }
+
+    .groups-grid-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .groups-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .groups-col-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 0 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--slate-200);
+      text-transform: lowercase;
+      letter-spacing: -0.1px;
+    }
+
+    .groups-col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .groups-link {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--slate-700);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      line-height: 1.35;
+      text-transform: lowercase;
+    }
+
+    .groups-link:hover {
+      background: #f1f5f9;
+      color: #0284c7;
+      transform: translateX(2px);
+    }
+
+    .groups-badge-muted {
+      display: inline-block;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--slate-400);
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px dashed var(--slate-200);
+      width: fit-content;
+      margin-top: 2px;
+      text-transform: lowercase;
+    }
+
+    .groups-footer-dock {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .groups-join-full-btn {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+      text-transform: lowercase;
+      letter-spacing: 0.2px;
+    }
+
+    .groups-join-full-btn:hover {
+      background: #1e293b;
+      border-color: #38bdf8;
+      color: #38bdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+
     .megamenu-card {
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
@@ -2510,59 +2633,62 @@
           </div>
         </li>
 
-        <!-- Megamenu 2: Groups (Dual-Column: IBC, BNS | Upcoming Cohorts & Intake Dock) -->
+                <!-- Megamenu 2: Groups (4-Column Domain Taxonomy: EdTech, MedTech, FinTech, LegalTech) -->
         <li class="nav-item" id="nav-item-cohorts">
           <button type="button" class="nav-btn" aria-haspopup="true">
             <span>groups</span>
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="megamenu-panel" style="width: 660px; padding: 14px 16px;">
-            <div class="megamenu-grid-dual">
-              <!-- Left Column: Groups Index -->
-              <div class="megamenu-col-left">
-                <div>
-                  <h3 class="megamenu-col-title">professional groups</h3>
-                  <div class="space-y-1" id="cohorts-tracks-list">
-                    <!-- Track 1: IBC Professionals -->
-                    <a href="https://ibc.agenticprofessionals.net" class="menu-card cohort-card" data-cohort="ibc" id="cohort-card-ibc">
-                      <div class="menu-card-info">
-                        <h4>ibc professionals</h4>
-                        <p>Insolvency, liquidation waterfalls &amp; restructuring practice pods across 16 NCLT benches.</p>
-                      </div>
-                    </a>
-
-                    <!-- Track 2: BNS Professionals -->
-                    <a href="https://bns.agenticprofessionals.net" class="menu-card cohort-card" data-cohort="bns" id="cohort-card-bns">
-                      <div class="menu-card-info">
-                        <h4>bns professionals</h4>
-                        <p>Bharatiya Nyaya Sanhita, cyber forensics &amp; criminal practice clinics across 48 jurisdictions.</p>
-                      </div>
-                    </a>
-                  </div>
+          <div class="megamenu-panel groups-megamenu-panel" style="width: 760px; padding: 18px 20px;">
+            <div class="groups-megamenu-header">
+              <h3 class="groups-megamenu-title">professionals groups</h3>
+            </div>
+            
+            <div class="groups-grid-4col">
+              <!-- Column 1: EdTech -->
+              <div class="groups-col">
+                <h4 class="groups-col-heading">edtech</h4>
+                <div class="groups-col-list">
+                  <a href="http://localhost:3001/employees" target="_blank" class="groups-link skillpedia-link" data-path="/employees">employees</a>
+                  <a href="http://localhost:3001/employers" target="_blank" class="groups-link skillpedia-link" data-path="/employers">employers</a>
+                  <a href="http://localhost:3001/entrepreneurs" target="_blank" class="groups-link skillpedia-link" data-path="/entrepreneurs">entrepreneurs</a>
                 </div>
               </div>
 
-              <!-- Right Column: Cohort Scope & Advisory Dock -->
-              <div class="megamenu-col-dark" style="justify-content:space-between;">
-                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;">
-                  <div class="cohort-narrative-card">
-                    <p class="cohort-narrative-text">
-                      <strong id="cohort-dock-title">upcoming cohorts</strong> &ndash;
-                      <span id="cohort-dock-desc">Next sovereign cohort sprint across IBC restructuring and BNS criminal forensics starts Dec 1st. Live peer pods, case debriefs &amp; mock bench arguments.</span>
-                    </p>
-                  </div>
-
-                  <button type="button" class="fast-track-submit-btn" id="join-cohort-btn" onclick="openCohortIntake();">
-                    <span id="join-cohort-btn-text">join a cohort &rarr;</span>
-                  </button>
+              <!-- Column 2: MedTech -->
+              <div class="groups-col">
+                <h4 class="groups-col-heading">medtech</h4>
+                <div class="groups-col-list">
+                  <span class="groups-badge-muted">coming soon</span>
                 </div>
-
-                <a href="tel:+919316015274" class="calnode-emergency-contact">
-                  <span style="color:#94a3b8;">emergency contact:</span>
-                  <strong style="color:#34d399;">93160-15274</strong>
-                  <span style="color:#64748b;">(11 am &ndash; 4 pm)</span>
-                </a>
               </div>
+
+              <!-- Column 3: FinTech -->
+              <div class="groups-col">
+                <h4 class="groups-col-heading">fintech</h4>
+                <div class="groups-col-list">
+                  <span class="groups-badge-muted">coming soon</span>
+                </div>
+              </div>
+
+              <!-- Column 4: LegalTech -->
+              <div class="groups-col">
+                <h4 class="groups-col-heading">legaltech</h4>
+                <div class="groups-col-list">
+                  <a href="https://bns.agenticprofessionals.net/investigators/" class="groups-link" id="group-link-cyber">cyber crime</a>
+                  <a href="https://bns.agenticprofessionals.net" class="groups-link" id="group-link-bns">criminal code (bns)</a>
+                  <a href="/#cpc" class="groups-link" id="group-link-cpc" onclick="event.preventDefault(); openJoinGroupModal('LegalTech: Civil Codes (CPC)');">civil codes (cpc)</a>
+                  <a href="https://ibc.agenticprofessionals.net" class="groups-link" id="group-link-ibc">insolvency laws (ibc)</a>
+                  <a href="/#mca" class="groups-link" id="group-link-mca" onclick="event.preventDefault(); openJoinGroupModal('LegalTech: Corporate Laws (MCA)');">corporate laws (mca)</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full-Width Bottom Join Button -->
+            <div class="groups-footer-dock">
+              <button type="button" class="groups-join-full-btn" id="groups-join-btn" onclick="handleGroupJoinClick();">
+                <span>join a professional group &rarr;</span>
+              </button>
             </div>
           </div>
         </li>
@@ -2619,68 +2745,6 @@
                   <strong style="color:#34d399;">93160-15274</strong>
                   <span style="color:#64748b;">(11 am &ndash; 4 pm)</span>
                 </a>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <!-- Megamenu 4: Skills (Dual-Column: Employees, Employers | Entrepreneurs, Ennovators) -->
-        <li class="nav-item" id="nav-item-skills">
-          <button type="button" class="nav-btn" aria-haspopup="true">
-            <span>skills</span>
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="megamenu-panel" style="width: 660px; padding: 14px 16px;">
-            <div class="megamenu-grid-dual">
-              <!-- Left Column: Workforce & Process Skills (Light Surface) -->
-              <div class="megamenu-col-left">
-                <div>
-                  <h3 class="megamenu-col-title">skills</h3>
-                  <div class="space-y-1">
-                    <!-- Card 1: Employees -->
-                    <a href="http://localhost:3001/employees" target="_blank" class="menu-card skillpedia-link" data-path="/employees">
-                      <div class="menu-card-info">
-                        <h4>employees</h4>
-                        <p>NSQF qualifications (L1–L10), practical job skills &amp; occupational standards across 2,176 approved roles.</p>
-                      </div>
-                    </a>
-
-                    <!-- Card 2: Employers -->
-                    <a href="http://localhost:3001/employers" target="_blank" class="menu-card skillpedia-link" data-path="/employers">
-                      <div class="menu-card-info">
-                        <h4>employers</h4>
-                        <p>13,000+ ready-made process SOP guides, industrial machine workflows &amp; factory safety checklists.</p>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right Column: Sovereign Venture & IP Dock (Dark Gradient Dock) -->
-              <div class="megamenu-col-dark">
-                <div class="dock-actions-list">
-                  <!-- Card 3: Entrepreneurs -->
-                  <a href="http://localhost:3001/entrepreneurs" target="_blank" class="dock-action-row skillpedia-link" data-path="/entrepreneurs">
-                    <div class="dock-action-left">
-                      <div class="dock-action-text">
-                        <h5>entrepreneurs</h5>
-                        <p>11,420 turnkey MSME project ideas, machinery lists &amp; 1-click Bank Project Reports.</p>
-                      </div>
-                    </div>
-                    <span class="dock-arrow">&rarr;</span>
-                  </a>
-
-                  <!-- Card 4: Ennovators -->
-                  <a href="http://localhost:3001/patents.html" target="_blank" class="dock-action-row skillpedia-link" data-path="/patents.html">
-                    <div class="dock-action-left">
-                      <div class="dock-action-text">
-                        <h5>ennovators</h5>
-                        <p>National industrial patent blueprints, shop-floor tolerances &amp; provisional IP claims.</p>
-                      </div>
-                    </div>
-                    <span class="dock-arrow">&rarr;</span>
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -3320,6 +3384,63 @@ for citation in answer.citations:
         </div>
         <button type="submit" class="catalog-primary-cta" style="margin-top:6px;width:100%;">
           Sign In &amp; Continue &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+    <!-- ─── Join Professional Group Modal ─── -->
+  <div id="join-group-modal" class="sovereign-modal">
+    <div class="sovereign-modal-card">
+      <button type="button" onclick="closeJoinGroupModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--slate-400);">&times;</button>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:10px;font-family:var(--font-mono);padding:2px 6px;border-radius:4px;background:#e0f2fe;color:#0369a1;font-weight:700;">SOVEREIGN PROFESSIONAL NETWORK</span>
+      </div>
+      <h3 style="font-size:18px;font-weight:700;color:var(--slate-900);line-height:1.3;margin-bottom:4px;">Join a Professional Group</h3>
+      <p style="font-size:12.5px;color:var(--slate-600);margin-bottom:16px;">Select your specialized practice group to connect with peer cohorts, statutory repositories, and research terminals.</p>
+
+      <form onsubmit="handleJoinGroupSubmit(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="font-size:11px;font-family:var(--font-mono);color:var(--slate-600);display:block;margin-bottom:4px;text-transform:uppercase;">Practitioner Name</label>
+          <input type="text" id="join-group-name" readonly style="width:100%;height:38px;padding:0 12px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;outline:none;background:#f8fafc;color:var(--slate-700);font-weight:500;" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-family:var(--font-mono);color:var(--slate-600);display:block;margin-bottom:4px;text-transform:uppercase;">Official Email</label>
+          <input type="email" id="join-group-email" readonly style="width:100%;height:38px;padding:0 12px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;outline:none;background:#f8fafc;color:var(--slate-700);" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-family:var(--font-mono);color:var(--slate-600);display:block;margin-bottom:4px;text-transform:uppercase;">Select Professional Group</label>
+          <select id="join-group-select" required style="width:100%;height:40px;padding:0 10px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;outline:none;background:#ffffff;font-weight:500;">
+            <optgroup label="EdTech">
+              <option value="EdTech: Employees (NSQF Framework)">EdTech: Employees (NSQF Qualifications)</option>
+              <option value="EdTech: Employers (Process SOPs)">EdTech: Employers (Industrial SOPs)</option>
+              <option value="EdTech: Entrepreneurs (MSME Turnkey)">EdTech: Entrepreneurs (MSME Turnkey Projects)</option>
+            </optgroup>
+            <optgroup label="LegalTech">
+              <option value="LegalTech: Cyber Crime &amp; Forensics">LegalTech: Cyber Crime &amp; Digital Forensics</option>
+              <option value="LegalTech: Criminal Code (BNS)">LegalTech: Criminal Code (BNS &amp; Jurisprudence)</option>
+              <option value="LegalTech: Civil Codes (CPC)">LegalTech: Civil Codes (CPC &amp; Commercial Courts)</option>
+              <option value="LegalTech: Insolvency Laws (IBC)" selected>LegalTech: Insolvency Laws (IBC &amp; Restructuring)</option>
+              <option value="LegalTech: Corporate Laws (MCA)">LegalTech: Corporate Laws (MCA &amp; Compliance)</option>
+            </optgroup>
+            <optgroup label="MedTech">
+              <option value="MedTech: Clinical Informatics &amp; HealthTech (Waitlist)">MedTech: Clinical Informatics &amp; HealthTech (Waitlist)</option>
+            </optgroup>
+            <optgroup label="FinTech">
+              <option value="FinTech: Capital Markets &amp; RegTech (Waitlist)">FinTech: Capital Markets &amp; RegTech (Waitlist)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;font-family:var(--font-mono);color:var(--slate-600);display:block;margin-bottom:4px;text-transform:uppercase;">Primary Jurisdiction / Bench / City</label>
+          <input type="text" id="join-group-jurisdiction" required placeholder="e.g. NCLT New Delhi / High Court of Bombay / Bengaluru" style="width:100%;height:38px;padding:0 12px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-family:var(--font-mono);color:var(--slate-600);display:block;margin-bottom:4px;text-transform:uppercase;">Professional Bar / Registration / Org (Optional)</label>
+          <input type="text" id="join-group-role" placeholder="e.g. Adv. D/1234/2018 or Insolvency Professional (IBBI/IPA)" style="width:100%;height:38px;padding:0 12px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;outline:none;" />
+        </div>
+        <button type="submit" class="catalog-primary-cta" style="margin-top:6px;width:100%;">
+          Confirm &amp; Join Group &rarr;
         </button>
       </form>
     </div>
@@ -4348,6 +4469,89 @@ for citation in answer.citations:
         alert(`Welcome, ${name}! Your practitioner session has been authenticated.`);
       };
 
+      // ─── 9b. Professional Group Intake & Membership ───
+      window.handleGroupJoinClick = function() {
+        if (typeof closeAllMegamenus === 'function') closeAllMegamenus();
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthModal('Please sign in or register to join a professional group');
+          return;
+        }
+        openJoinGroupModal();
+      };
+
+      window.openJoinGroupModal = function(preselectedGroup) {
+        if (typeof closeAllMegamenus === 'function') closeAllMegamenus();
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthModal('Please sign in or register to join a professional group');
+          return;
+        }
+
+        const modal = document.getElementById('join-group-modal');
+        if (!modal) return;
+
+        const nameInput = document.getElementById('join-group-name');
+        const emailInput = document.getElementById('join-group-email');
+        const selectEl = document.getElementById('join-group-select');
+
+        if (nameInput) nameInput.value = user.name || '';
+        if (emailInput) emailInput.value = user.email || '';
+        if (selectEl && preselectedGroup) {
+          for (let i = 0; i < selectEl.options.length; i++) {
+            if (selectEl.options[i].value.toLowerCase().includes(preselectedGroup.toLowerCase()) ||
+                selectEl.options[i].text.toLowerCase().includes(preselectedGroup.toLowerCase())) {
+              selectEl.selectedIndex = i;
+              break;
+            }
+          }
+        }
+
+        modal.style.display = 'flex';
+      };
+
+      window.closeJoinGroupModal = function() {
+        const modal = document.getElementById('join-group-modal');
+        if (modal) modal.style.display = 'none';
+      };
+
+      window.handleJoinGroupSubmit = function(e) {
+        e.preventDefault();
+        const user = getCurrentUser();
+        if (!user) {
+          closeJoinGroupModal();
+          openAuthModal('Please sign in or register to join a professional group');
+          return;
+        }
+
+        const group = document.getElementById('join-group-select')?.value || '';
+        const jurisdiction = (document.getElementById('join-group-jurisdiction')?.value || '').trim();
+        const role = (document.getElementById('join-group-role')?.value || '').trim();
+
+        if (!group) {
+          alert('Please select a professional group.');
+          return;
+        }
+
+        user.groups = user.groups || [];
+        if (!user.groups.includes(group)) {
+          user.groups.push(group);
+        }
+        if (jurisdiction) user.jurisdiction = jurisdiction;
+        if (role) user.role = role;
+
+        try {
+          localStorage.setItem('agentic_user', JSON.stringify(user));
+        } catch (err) {
+          console.error('Failed to save group membership:', err);
+        }
+
+        closeJoinGroupModal();
+        alert('Welcome to ' + group + '!\n\nPractitioner: ' + user.name + '\nJurisdiction: ' + (jurisdiction || 'All Benches/Districts') + '\n\nYour membership is confirmed. You now have access to verified cohort debriefs and statutory repositories.');
+        initAuth();
+      };
+
+
       // ─── 10. Navigation Views: Radar vs Answers vs Hayagriva Docs ───
       function toggleHayagrivaDropdown(e) {
         if (e) {
@@ -5116,78 +5320,24 @@ for citation in answer.citations:
         }
       };
 
-      // ─── 13. Professional Groups Interactive Switcher & Deep Linking ───
-      const COHORT_METADATA = {
-        default: {
-          title: "upcoming cohorts",
-          desc: "Next sovereign cohort sprint across IBC restructuring and BNS criminal forensics starts Dec 1st. Live peer pods, case debriefs & mock bench arguments.",
-          btnText: "join a cohort \u2192"
-        },
-        ibc: {
-          title: "ibc practice cohort — sprint 4",
-          desc: "16-week intensive restructuring bench pleadings, resolution plan formulation & PUFE forensic audits across 16 NCLT benches.",
-          btnText: "join ibc cohort \u2192"
-        },
-        bns: {
-          title: "bns practice cohort — sprint 2",
-          desc: "Bharatiya Nyaya Sanhita & BNSS compliance, cyber forensics, digital evidence triage & FIR pleading clinics across 48 jurisdictions.",
-          btnText: "join bns cohort \u2192"
-        }
-      };
-
+      // ─── 13. Professional Groups Deep Linking & Dynamic Routing ───
       function initCohortSwitcher() {
         const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         const ibcUrl = isLocal ? 'http://localhost:3002/investors/' : 'https://ibc.agenticprofessionals.net';
         const bnsUrl = isLocal ? 'http://localhost:3003/police/' : 'https://bns.agenticprofessionals.net';
+        const cyberUrl = isLocal ? 'http://localhost:3003/investigators/' : 'https://bns.agenticprofessionals.net/investigators/';
 
-        const ibcCard = document.getElementById('cohort-card-ibc');
-        const bnsCard = document.getElementById('cohort-card-bns');
-        if (ibcCard) ibcCard.href = ibcUrl;
-        if (bnsCard) bnsCard.href = bnsUrl;
+        const ibcLink = document.getElementById('group-link-ibc');
+        const bnsLink = document.getElementById('group-link-bns');
+        const cyberLink = document.getElementById('group-link-cyber');
 
-        const dockTitle = document.getElementById('cohort-dock-title');
-        const dockDesc = document.getElementById('cohort-dock-desc');
-        const dockBtnText = document.getElementById('join-cohort-btn-text');
-        const cards = document.querySelectorAll('.cohort-card');
-
-        function setCohort(key) {
-          const data = COHORT_METADATA[key] || COHORT_METADATA.default;
-          if (dockTitle) dockTitle.textContent = data.title;
-          if (dockDesc) dockDesc.textContent = data.desc;
-          if (dockBtnText) dockBtnText.innerHTML = data.btnText;
-
-          cards.forEach(c => {
-            if (c.dataset.cohort === key) {
-              c.classList.add('selected');
-            } else {
-              c.classList.remove('selected');
-            }
-          });
-        }
-
-        cards.forEach(card => {
-          card.addEventListener('mouseenter', () => {
-            setCohort(card.dataset.cohort);
-          });
-          card.addEventListener('focus', () => {
-            setCohort(card.dataset.cohort);
-          });
-        });
-
-        const cohortsPanel = document.querySelector('#nav-item-cohorts .megamenu-panel');
-        if (cohortsPanel) {
-          cohortsPanel.addEventListener('mouseleave', () => {
-            setCohort('default');
-          });
-        }
+        if (ibcLink) ibcLink.href = ibcUrl;
+        if (bnsLink) bnsLink.href = bnsUrl;
+        if (cyberLink) cyberLink.href = cyberUrl;
       }
 
       window.openCohortIntake = function () {
-        if (typeof openReservationModal === 'function') {
-          openReservationModal('Sovereign Practice Cohort Intake', 'COHORT');
-        } else {
-          alert('Cohort registration: Please contact 93160-15274 or select your role to register.');
-        }
+        handleGroupJoinClick();
       };
 
       // ─── 13. Agentic Events Interactive Switcher ───
@@ -5272,6 +5422,21 @@ for citation in answer.citations:
           }
           if (!e.target.closest('#nav-user-profile')) {
             closeProfileDropdown();
+          }
+          const joinModal = document.getElementById('join-group-modal');
+          if (e.target === joinModal) {
+            closeJoinGroupModal();
+          }
+        });
+
+        // Accessible Escape key handling
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeJoinGroupModal();
+            closeAuthModal();
+            if (typeof closeAskModal === 'function') closeAskModal();
+            if (typeof closeReservationModal === 'function') closeReservationModal();
+            closeAllMegamenus();
           }
         });
 
