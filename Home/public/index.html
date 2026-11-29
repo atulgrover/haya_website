@@ -177,12 +177,13 @@
       top: 100%;
       left: 50%;
       transform: translateX(-50%) translateY(8px);
-      width: 680px;
+      width: 660px;
+      box-sizing: border-box;
       background: #ffffff;
       border: 1px solid var(--slate-200);
       border-radius: 14px;
       box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
-      padding: 20px;
+      padding: 16px 18px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -575,10 +576,6 @@
     
     /* ─── Groups 4-Column Megamenu (Icon-Free) ─── */
     .groups-megamenu-panel {
-      box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
-      border-radius: 14px;
-      background: #ffffff;
-      border: 1px solid var(--slate-200);
       box-sizing: border-box;
     }
 
@@ -598,7 +595,12 @@
       margin: 0;
     }
 
-    .groups-grid-3col,
+    .groups-grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
     .groups-grid-4col {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -630,8 +632,7 @@
     .groups-link {
       display: block;
       font-size: 12.5px;
-      font-weight: 500;
-      color: var(--slate-700);
+      font-weight: 600; color: #334155;
       text-decoration: none;
       padding: 5px 8px;
       border-radius: 6px;
@@ -2577,7 +2578,7 @@
             <span>spaces</span>
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="megamenu-panel" style="width: 660px; padding: 14px 16px;">
+          <div class="megamenu-panel">
             <div class="megamenu-grid-dual">
               <!-- Left Column: Spaces Directory -->
               <div class="megamenu-col-left">
@@ -2628,7 +2629,7 @@
             <span>groups</span>
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="megamenu-panel groups-megamenu-panel" style="width: 640px; padding: 18px 20px;">
+          <div class="megamenu-panel groups-megamenu-panel">
             <div class="groups-megamenu-header">
               <h3 class="groups-megamenu-title">professionals groups</h3>
             </div>
@@ -2678,7 +2679,7 @@
             <span>events</span>
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="megamenu-panel" style="width: 660px; padding: 14px 16px;">
+          <div class="megamenu-panel">
             <div class="megamenu-grid-dual">
               <!-- Left Column: Events Index -->
               <div class="megamenu-col-left">
