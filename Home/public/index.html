@@ -764,7 +764,8 @@
       border-color: #cbd5e1;
     }
 
-    .catalog-nav-btn.cart-btn {
+    .catalog-nav-btn.cart-btn,
+    .catalog-nav-btn.download-btn {
       width: 34px;
       padding: 0;
       justify-content: center;
@@ -773,7 +774,8 @@
       border-radius: 7px;
     }
 
-    .catalog-nav-btn.cart-btn:hover {
+    .catalog-nav-btn.cart-btn:hover,
+    .catalog-nav-btn.download-btn:hover {
       background: #f8fafc;
       border-color: #94a3b8;
     }
@@ -2759,6 +2761,15 @@
 
     <!-- 3. Actions Tray (Right: Shopping Cart Icon & Contextual Sign In / Profile Avatar) -->
     <div class="actions-tray">
+            <!-- Direct Desktop Harness Download Icon -->
+      <a href="/docs/Hayagriva-Setup-v2.4.dmg" download="Hayagriva-Setup-v2.4.dmg" class="catalog-nav-btn download-btn" id="nav-download-btn" title="download desktop harness (macOS .dmg)" aria-label="download desktop harness">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+
       <!-- Shopping Cart Icon (Dossiers, Reports, Invoices) -->
       <button type="button" class="catalog-nav-btn cart-btn" id="nav-cart-btn" title="purchased reports / cart" aria-label="cart" onclick="handleCartClick();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">

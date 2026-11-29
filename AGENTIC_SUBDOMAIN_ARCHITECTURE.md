@@ -75,7 +75,7 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
 ### Visual Blueprint
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ [🦄] agentic professionals    spaces ⌄    groups ⌄    events ⌄    resources ⌄       🛒    sign in      │
+│ [🦄] agentic professionals    spaces ⌄    groups ⌄    events ⌄    resources ⌄    📥    🛒    sign in   │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -89,5 +89,6 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
    - **Bottom Full-Width CTA:** `create a group →` (Auth-gated; opens `#join-group-modal` for selecting existing tracks or proposing a new professional group).
 4. **`events ⌄` (Megamenu):** Coding hackathons, sovereign symposiums, mindful acoustic evenings, and event proposals.
 5. **`resources ⌄` (Flyout):** Sovereign knowledge & software hub housing **forum** (Statutory LightRAG Answers) and **desktop app** (PageIndex Harness Docs with embedded macOS `.dmg` download CTA on the right rail).
-6. **`🛒` (Right Tray):** Synchronized purchased dossiers & reports cart.
-7. **`sign in` (Right Tray):** Direct one-click practitioner gateway; transitions to user avatar `(AP)` upon authentication.
+6. **`📥` (Right Tray):** Direct one-click download for Hayagriva Desktop Harness (`macOS .dmg`).
+7. **`🛒` (Right Tray):** Synchronized purchased dossiers & reports cart.
+8. **`sign in` (Right Tray):** Direct one-click practitioner gateway; transitions to user avatar `(AP)` upon authentication.
