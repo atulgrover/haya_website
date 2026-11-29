@@ -2743,7 +2743,7 @@
     <!-- 3. Actions Tray (Right: Shopping Cart Icon & Contextual Sign In / Profile Avatar) -->
     <div class="actions-tray">
             <!-- Direct Desktop Harness Download Icon -->
-      <a href="/docs/Hayagriva-Setup-v2.4.dmg" download="Hayagriva-Setup-v2.4.dmg" class="catalog-nav-btn download-btn" id="nav-download-btn" title="download desktop harness (macOS .dmg)" aria-label="download desktop harness">
+      <a href="/api/download/harness?workspace=home&platform=mac" download="Hayagriva-Setup-v2.4.dmg" class="catalog-nav-btn download-btn" id="nav-download-btn" title="download desktop harness (macOS .dmg)" aria-label="download desktop harness">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -4716,14 +4716,8 @@ for citation in answer.citations:
       };
 
       window.handleDownloadDesktop = function() {
-        const user = getCurrentUser();
-        if (!user) {
-          openAuthModal("Authentication required: Please sign in or register to download Hayagriva Desktop.");
-          return;
-        }
-        alert(`Authentication verified for ${user.name}! Downloading Hayagriva Desktop v2.4 (macOS Universal DMG)...`);
         const a = document.createElement('a');
-        a.href = '/docs/Hayagriva-Setup-v2.4.dmg';
+        a.href = '/api/download/harness?workspace=home&platform=mac';
         a.download = 'Hayagriva-Setup-v2.4.dmg';
         document.body.appendChild(a);
         a.click();

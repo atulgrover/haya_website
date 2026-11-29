@@ -1113,6 +1113,105 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // API Route: Desktop Harness Download Tracking & Telemetry
+  if (urlPath === '/api/download/harness') {
+    const rawIp = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket.remoteAddress || '';
+    const clientIp = rawIp.split(',')[0].trim();
+    const workspace = (parsedUrl.searchParams.get('workspace') || 'home').trim();
+    const subdomain = (parsedUrl.searchParams.get('subdomain') || '').trim();
+    const platform = (parsedUrl.searchParams.get('platform') || 'mac').trim();
+    const userAgent = req.headers['user-agent'] || '';
+    const referrer = req.headers['referer'] || '';
+    const fileName = 'Hayagriva-Setup-v2.4.dmg';
+
+    // Asynchronously record telemetry to Supabase REST API
+    const supabaseUrl = process.env.SUPABASE_URL || 'https://rybbbqdwmjzgsdxyrjgt.supabase.co';
+    const supabaseKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_a8ZEEAQmrmzq-bxOL4sKWQ_ui7Fx13A';
+    fetch(`${supabaseUrl}/rest/v1/harness_downloads`, {
+      method: 'POST',
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': `Bearer ${supabaseKey}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        ip_address: clientIp,
+        workspace: workspace,
+        subdomain: subdomain,
+        platform: platform,
+        file_name: fileName,
+        user_agent: userAgent,
+        referrer: referrer
+      })
+    }).then(r => {
+      console.log(`[TELEMETRY] Harness download logged from ${clientIp} (${workspace})`);
+    }).catch(err => {
+      console.error('[WARN] Telemetry logging failed:', err.message);
+    });
+
+    const fileLoc = path.join(PUBLIC_DIR, 'docs', fileName);
+    fs.stat(fileLoc, (statErr, stats) => {
+      if (statErr || !stats.isFile()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Installer package not found');
+        return;
+      }
+
+      res.writeHead(200, {
+        'Content-Type': 'application/x-apple-diskimage',
+        'Content-Disposition': `attachment; filename="${fileName}"`,
+        'Content-Length': stats.size,
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
+      });
+      fs.createReadStream(fileLoc).pipe(res);
+    });
+    return;
+  }
+
+  // API Route: Desktop Harness Download Analytics Stats
+  if (urlPath === '/api/download/stats') {
+    const supabaseUrl = process.env.SUPABASE_URL || 'https://rybbbqdwmjzgsdxyrjgt.supabase.co';
+    const supabaseKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_a8ZEEAQmrmzq-bxOL4sKWQ_ui7Fx13A';
+    fetch(`${supabaseUrl}/rest/v1/harness_downloads?select=workspace,ip_address,downloaded_at`, {
+      method: 'GET',
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': `Bearer ${supabaseKey}`
+      }
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (!Array.isArray(data)) {
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: data }));
+          return;
+        }
+        const total = data.length;
+        const uniqueIps = new Set(data.map(d => d.ip_address).filter(Boolean)).size;
+        const byWorkspace = {};
+        data.forEach(d => {
+          byWorkspace[d.workspace] = (byWorkspace[d.workspace] || 0) + 1;
+        });
+        res.writeHead(200, {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache, no-store'
+        });
+        res.end(JSON.stringify({
+          success: true,
+          total_downloads: total,
+          unique_ips: uniqueIps,
+          by_workspace: byWorkspace,
+          generated_at: new Date().toISOString()
+        }));
+      })
+      .catch(err => {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      });
+    return;
+  }
+
   // Serve static files
   let safePath = path.normalize(urlPath).replace(/^(\.\.[\/\\])+/, '');
   if (safePath === '/' || safePath === '') {
