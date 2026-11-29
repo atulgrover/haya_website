@@ -82,12 +82,11 @@ The master platform is **Agentic Professionals** (`agenticprofessionals.net`). T
 ### The 4 Pillars & Actions Tray
 1. **`[🦄] agentic professionals`:** Sovereign master brand logo (`font-family: 'Inter'`, `18px`, `font-weight: 700`, `letter-spacing: -0.4px`, `#0f172a`).
 2. **`spaces ⌄` (Megamenu):** Dual-column spatial directory housing icon-free **coworking cafes** (8 partner work cafes with 300+ Mbps fiber) and **coworking libraries** (8 silent AI research sanctuaries with 4K workstations) alongside the membership dock featuring `become a co-working member →`.
-3. **`groups ⌄` (Megamenu):** 4-Domain clean icon-free taxonomy:
+3. **`groups ⌄` (Megamenu):** 3-Domain clean icon-free taxonomy:
    - **`edtech`:** `employees` (NSQF Qualifications), `employers` (Industrial SOPs), `entrepreneurs` (Turnkey MSME Blueprints).
-   - **`medtech`:** `coming soon`.
-   - **`fintech`:** `coming soon`.
-   - **`legaltech`:** `cyber crime`, `criminal code (bns)`, `civil codes (cpc)`, `insolvency laws (ibc)`, `corporate laws (mca)`.
-   - **Bottom Full-Width CTA:** `join a professional group →` (Auth-gated; opens `#join-group-modal` for signed-in practitioners).
+   - **`legaltech`:** `cyber crime`, `criminal code (bns)`.
+   - **`fintech`:** `insolvency laws (ibc)`, `corporate laws (mca)`.
+   - **Bottom Full-Width CTA:** `create a group →` (Auth-gated; opens `#join-group-modal` for selecting existing tracks or proposing a new professional group).
 4. **`events ⌄` (Megamenu):** Coding hackathons, sovereign symposiums, mindful acoustic evenings, and event proposals.
 5. **`resources ⌄` (Flyout):** Sovereign knowledge & software hub housing **forum** (Statutory LightRAG Answers) and **desktop app** (PageIndex Harness Docs with embedded macOS `.dmg` download CTA on the right rail).
 6. **`🛒` (Right Tray):** Synchronized purchased dossiers & reports cart.
